@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- 唯一页面入口：tab 切换「Java版 1.13+」与「Java版 1.13- / 基岩版」，无子页面 -->
+<html lang="zh-CN" class="mdui-theme-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字体资源包生成器 - Minecraft(我的世界)MCNeko中文论坛</title>
+  <meta name="description" content="在线把字体文件转换为 Minecraft 字体资源包，支持 Java 版 1.13+ 与基岩版。">
+  <meta name="theme-color" content="#ff9800">
+  <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2.1.4/mdui.css">
+  <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <script src="https://cdn.jsdmirror.com/npm/mdui@2.1.4/mdui.global.js"></script>
+  <script>mdui.setColorScheme('#ff9800');</script>
+  <script>
+    // 界面像素字体：不用 CSS @font-face 直连，改为手动 fetch + FontFace 加载。
+    // 请求失败自动重试，最多请求 10 次；加载成功后不再重复请求。与皮肤包创建器一致。
+    (function () {
+      var FONT_URLS = {
+        FusionPixelJA: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-ja.ttf.woff2',
+        FusionPixelHans: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2',
+        FusionPixelHant: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-zh_hant.otf.woff2',
+        FusionFallbackJA: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont-JP.woff2',
+        FusionFallbackHans: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont.woff2',
+        FusionFallbackHant: 'https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont-T.woff2'
+      };
+      var MAX_ATTEMPTS = 10;
+      var TIMEOUT = 15000;
+      var RETRY_DELAY = 1000;
+      var states = {};
+
+      async function attemptLoad(family) {
+        for (var attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+          try {
+            var controller = new AbortController();
+            var timer = setTimeout(function () { controller.abort(); }, TIMEOUT);
+            var buffer;
+            try {
+              var res = await fetch(FONT_URLS[family], { signal: controller.signal });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              buffer = await res.arrayBuffer();
+            } finally {
+              clearTimeout(timer);
+            }
+            var face = new FontFace(family, buffer, { display: 'swap' });
+            await face.load();
+            document.fonts.add(face);
+            states[family] = 'loaded';
+            return;
+          } catch (err) {
+            if (attempt === MAX_ATTEMPTS) {
+              states[family] = 'failed';
+              console.warn('字体加载失败（已请求 ' + MAX_ATTEMPTS + ' 次）：' + family, err);
+              return;
+            }
+            await new Promise(function (r) { setTimeout(r, RETRY_DELAY); });
+          }
+        }
+      }
+
+      function loadFont(family) {
+        if (states[family]) return;
+        states[family] = 'loading';
+        attemptLoad(family);
+      }
+
+      // 与 CSS 中 --fusion-pixel-font 的按语言字形规则保持一致
+      function fontsForLang(lang) {
+        if (lang === 'ja' || lang === 'ja_cn') return ['FusionPixelJA', 'FusionFallbackJA'];
+        if (lang === 'zh_hant' || lang === 'yue' || lang === 'lzh') return ['FusionPixelHant', 'FusionFallbackHant'];
+        return ['FusionPixelHans', 'FusionFallbackHans'];
+      }
+      function loadCurrentFonts() {
+        fontsForLang(document.documentElement.dataset.fontLang || '').forEach(loadFont);
+      }
+      loadCurrentFonts();
+      new MutationObserver(loadCurrentFonts).observe(document.documentElement, { attributes: true, attributeFilter: ['data-font-lang'] });
+    })();
+  </script>
+</head>
+<body>
+  <noscript><p class="noscript">此工具需要启用 JavaScript 才能使用。</p></noscript>
+
+  <mdui-top-app-bar class="topbar" variant="small" scroll-behavior="elevate">
+    <span class="brand" data-i18n="appTitle">字体资源包生成器</span>
+    <mdui-top-app-bar-title class="bar-spacer"></mdui-top-app-bar-title>
+    <div class="topbar-actions">
+      <mdui-dropdown class="language-dropdown">
+        <mdui-button slot="trigger" variant="text" icon-only>
+          <mdui-tooltip content="语言：简体中文"><span class="material-symbols-outlined">translate</span></mdui-tooltip>
+        </mdui-button>
+        <mdui-menu class="language-menu" selects="single" value="zh_hans">
+          <mdui-menu-item value="zh_hans" selected>简体中文</mdui-menu-item>
+          <mdui-menu-item value="zh_meme">梗体中文</mdui-menu-item>
+          <mdui-menu-item value="zh_hant">繁體中文</mdui-menu-item>
+          <mdui-menu-item value="yue">粵語</mdui-menu-item>
+          <mdui-menu-item value="lzh">文言</mdui-menu-item>
+          <mdui-menu-item value="lzh_hans">简体文言</mdui-menu-item>
+          <mdui-menu-item value="ja">日本語</mdui-menu-item>
+          <mdui-menu-item value="ja_cn">偽中国語</mdui-menu-item>
+          <mdui-menu-item value="ko">한국어</mdui-menu-item>
+          <mdui-menu-item value="en_us">English (US)</mdui-menu-item>
+          <mdui-menu-item value="ru">Русский</mdui-menu-item>
+          <mdui-menu-item value="id">Bahasa Indonesia</mdui-menu-item>
+          <mdui-menu-item value="de">Deutsch</mdui-menu-item>
+        </mdui-menu>
+      </mdui-dropdown>
+    </div>
+  </mdui-top-app-bar>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">MINECRAFT FONT PACK GENERATOR</p>
+      <h1 data-i18n="appTitle">字体资源包生成器</h1>
+      <p data-i18n="pageDescription">在线把字体文件转换为 Minecraft 字体资源包，支持 Java 版 1.13+ 与基岩版。</p>
+    </section>
+
+    <div class="workspace">
+      <div class="preview-column">
+        <mdui-tabs id="mode-tabs" value="modern" variant="secondary" full-width>
+          <mdui-tab value="modern" data-i18n="tabModern">Java版 1.13+</mdui-tab>
+          <mdui-tab value="classic" data-i18n="tabClassic">Java版 1.13- / 基岩版</mdui-tab>
+          <mdui-tab-panel slot="panel" value="modern">
+            <mdui-card variant="outlined" class="card mode-panel" id="panel-modern">
+              <!-- FontCraft（1.13+ ttf 提供器）面板：功能后续实现，先放占位 -->
+              <div class="upload-area" id="modern-upload">
+                <span class="material-symbols-outlined">upload_file</span>
+                <p data-i18n="dragTip1">把字体文件拖放到这里!</p>
+                <p class="dim" data-i18n="dragTipOr">（或点击上传）</p>
+              </div>
+              <div class="params">
+                <!-- 字段顺序：游戏版本最先；包名在描述之前 -->
+                <div class="row">
+                  <mdui-select id="mcVersion" variant="outlined" label="游戏版本" data-i18n-label="paramVersion" class="grow">
+                    <!-- 版本下拉由脚本按 AGENTS.md 版本表倒序生成 -->
+                  </mdui-select>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="shiftL" variant="outlined" type="number" value="0" label="左侧偏移" data-i18n-label="paramShiftL" class="grow"></mdui-text-field>
+                  <mdui-text-field id="shiftD" variant="outlined" type="number" value="0" label="下侧偏移" data-i18n-label="paramShiftD" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="fontSize" variant="outlined" type="number" value="9" label="大小" data-i18n-label="paramSize" class="grow"></mdui-text-field>
+                  <mdui-text-field id="oversample" variant="outlined" type="number" value="4" label="分辨率" data-i18n-label="paramOversample" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="modernPackName" variant="outlined" label="包名" data-i18n-label="paramPackName" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="packDesc" variant="outlined" label="描述" data-i18n-label="paramDesc" class="grow"></mdui-text-field>
+                </div>
+                <!-- 包图标：未上传时按包名/字体实时生成预览，点击或拖放 PNG 可自定义 -->
+                <div class="row">
+                  <div class="pack-icon-row">
+                    <div class="pack-icon-preview" id="modernIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
+                      <img id="modernIconImg" alt="">
+                    </div>
+                    <p class="dim pack-icon-hint" data-i18n="iconHint">点击或拖放图片自定义图标；未上传时按包名与字体自动生成</p>
+                    <input type="file" id="modernIconInput" accept="image/*" hidden>
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+          </mdui-tab-panel>
+          <mdui-tab-panel slot="panel" value="classic">
+            <mdui-card variant="outlined" class="card mode-panel" id="panel-classic">
+              <!-- Classic（1.13- 位图 / 基岩版）面板 -->
+              <div class="upload-area" id="classic-upload">
+                <span class="material-symbols-outlined">upload_file</span>
+                <p data-i18n="dragTip1">把字体文件拖放到这里!</p>
+                <p class="dim" data-i18n="dragTipOr">（或点击上传）</p>
+              </div>
+              <div class="stage"><canvas id="preview_canvas" width="1024" height="1024"></canvas></div>
+              <p class="dim preview-info" id="preview_info"></p>
+              <div class="params">
+                <div class="row">
+                  <mdui-select id="platform" variant="outlined" label="平台" data-i18n-label="paramPlatform" class="grow">
+                    <mdui-menu-item value="je" data-i18n="editionJe" selected>Java版 (1.13前)</mdui-menu-item>
+                    <mdui-menu-item value="be" data-i18n="editionBe">基岩版</mdui-menu-item>
+                  </mdui-select>
+                  <!-- 游戏版本紧跟在平台右侧；基岩版时脚本隐藏整个下拉 -->
+                  <mdui-select id="classicVersion" variant="outlined" label="游戏版本" data-i18n-label="paramVersion" class="grow"></mdui-select>
+                  <mdui-text-field id="font_size" variant="outlined" type="number" value="60" label="字体尺寸" data-i18n-label="paramFontSize" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="grid_size" variant="outlined" type="number" value="64" label="网格尺寸" data-i18n-label="paramGridSize" class="grow"></mdui-text-field>
+                  <mdui-text-field id="y_offset" variant="outlined" type="number" value="0" label="垂直偏移" data-i18n-label="paramYOffset" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="classicPackName" variant="outlined" label="包名" data-i18n-label="paramPackName" class="grow"></mdui-text-field>
+                </div>
+                <div class="row">
+                  <mdui-text-field id="desc_format" variant="outlined" label="描述格式" data-i18n-label="paramDescFormat" class="grow"></mdui-text-field>
+                </div>
+                <!-- 包图标：未上传时按包名/字体实时生成预览，点击或拖放 PNG 可自定义 -->
+                <div class="row">
+                  <div class="pack-icon-row">
+                    <div class="pack-icon-preview" id="classicIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
+                      <img id="classicIconImg" alt="">
+                    </div>
+                    <p class="dim pack-icon-hint" data-i18n="iconHint">点击或拖放图片自定义图标；未上传时按包名与字体自动生成</p>
+                    <input type="file" id="classicIconInput" accept="image/*" hidden>
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+          </mdui-tab-panel>
+        </mdui-tabs>
+      </div>
+      <!-- 右栏：生成与提示（横屏时固定右侧，窄屏随单列堆叠到下方） -->
+      <aside class="side-column">
+        <mdui-card variant="outlined" class="export-card">
+          <div id="export-modern" class="export-panel">
+            <div class="row generate-row">
+              <mdui-button id="modernGenerate" variant="filled" class="grow" icon>
+                <span class="material-symbols-outlined" slot="icon">download</span>
+                <span data-i18n="generate">点此生成!</span>
+              </mdui-button>
+              <mdui-button id="modernCancel" variant="outlined" class="cancel-btn" style="display:none">
+                <span data-i18n="cancel">取消</span>
+              </mdui-button>
+            </div>
+            <p class="dim" data-i18n="otfHint"></p>
+          </div>
+          <div id="export-classic" class="export-panel" hidden>
+            <div class="row generate-row">
+              <mdui-button id="classicGenerate" variant="filled" class="grow" icon>
+                <span class="material-symbols-outlined" slot="icon">download</span>
+                <span data-i18n="generate">点此生成!</span>
+              </mdui-button>
+              <mdui-button id="classicCancel" variant="outlined" class="cancel-btn" style="display:none">
+                <span data-i18n="cancel">取消</span>
+              </mdui-button>
+            </div>
+            <p class="dim" id="classic_status" hidden></p>
+            <p class="dim" data-i18n="otfHint"></p>
+          </div>
+        </mdui-card>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <!-- 声明独立一行，样式与参考项目一致的居中次要文字 -->
+    <span data-i18n="footerFirst">声明：本站与微软公司和 Mojang 无任何从属关系，所用的字体权利归各自的权利人所有</span><br>
+    <a class="footer-link" href="https://qm.qq.com/q/ToZtPXNRGS" target="_blank" rel="noopener" data-i18n="qqGroup">QQ群组</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link" href="https://www.mcneko.com/tools/" target="_blank" rel="noopener" data-i18n="moreTools">更多工具</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link" href="https://github.com/MCNeko-Forum/font2mcrp" target="_blank" rel="noopener noreferrer" data-i18n="githubRepo">GitHub</a>
+  </footer>
+
+  <mdui-snackbar id="app-snackbar" placement="bottom"></mdui-snackbar>
+
+  <script src="./static/js/boot-watchdog.js"></script>
+  <script type="module" src="./static/js/app.js"></script>
+</body>
+</html>

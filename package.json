@@ -1,0 +1,12 @@
+{
+  "name": "f2mcjavarp",
+  "private": true,
+  "type": "module",
+  "description": "字体转 Minecraft 资源包生成器，纯静态页面",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

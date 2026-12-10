@@ -1,0 +1,13 @@
+# 依赖与本地环境
+node_modules/
+
+# 临时测试产物
+.screenshots/
+.trae-html-share-packages/
+cjk.otf
+test.woff2
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log
