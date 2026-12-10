@@ -53,8 +53,6 @@ D:/mkcert/localhost-key.pem
 
 - 参考项目：FontCraft（作者 devbobcorn）<https://codepen.io/devbobcorn/full/YzZMZvV>
 - 在线使用：<https://www.mcneko.com/tools/fontpack>
-- 备用仓库：<https://github.com/MCNeko-Forum/font2mcrp>
-- QQ 群组：<https://qm.qq.com/q/ToZtPXNRGS>
 
 ## 许可证
 
