@@ -201,17 +201,25 @@ Google Material Symbols Outlined（连字图标字体），与参考项目完全
 
 ## 五、字体体系（界面字体，各语言不同字体）
 
-`static/css/fonts.css`：
+`static/js/font-loader.js`（IIFE，head 里同步引入，不写进 index.html 内联脚本）：
 
-- 6 个 @font-face，URL 前缀 `https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/`，`font-display: swap`：
-  - `FusionPixelHans` ← fusion-pixel-12px-proportional-zh_hans.otf
-  - `FusionPixelHant` ← fusion-pixel-12px-proportional-zh_hant.otf
-  - `FusionPixelJa` ← fusion-pixel-12px-proportional-ja.woff2
+- 手动 `fetch` + `new FontFace(family, buffer)` 加载（不用 CSS @font-face 直连），URL 前缀 `https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/`，`display: 'swap'`：
+  - `FusionPixelHans` ← fusion-pixel-12px-proportional-zh_hans.otf.woff2
+  - `FusionPixelHant` ← fusion-pixel-12px-proportional-zh_hant.otf.woff2
+  - `FusionPixelJA` ← fusion-pixel-12px-proportional-ja.ttf.woff2
   - `FusionFallbackHans` ← Unifont.woff2
   - `FusionFallbackHant` ← Unifont-T.woff2
-  - `FusionFallbackJa` ← Unifont-JP.woff2
+  - `FusionFallbackJA` ← Unifont-JP.woff2
+- 失败重试：超时 15s、间隔 1s、最多 10 次；成功后不再重复请求
+- 启动即按 `data-font-lang` 加载当前语言所需字体，并用 MutationObserver 监听 `data-font-lang` 变化追加加载：
+  - `ja` / `ja_cn` → JA + FallbackJA
+  - `zh_hant` / `yue` / `lzh` → Hant + FallbackHant
+  - 其余（含 `zh_hans` / `zh_meme` / `lzh_hans` / `ko`）→ Hans + FallbackHans
+
+`static/css/style.css` 只声明字体族映射（不写 @font-face）：
+
 - `:root{--fusion-pixel-font:'FusionPixelHans','FusionFallbackHans',"Microsoft YaHei",sans-serif}`，按 `html[data-font-lang]` 切换区域字形：
-  - `ja` / `ja_cn` → `'FusionPixelJa','FusionFallbackJa'` + 日文字形
+  - `ja` / `ja_cn` → `'FusionPixelJA','FusionFallbackJA'` + 日文字形
   - `zh_hant` / `yue` / `lzh` → Hant 字形
   - `zh_hans` / `zh_meme` / `lzh_hans` → Hans 字形
   - `ko` → Hans 字形 + `'Malgun Gothic'`
@@ -294,10 +302,11 @@ f2mcjavarp/
 ├── server.js                     # 本地开发服务器（见第八节端口与 SSL）
 ├── static/
 │   ├── css/
-│   │   ├── style.css             # 主样式（顶栏/布局/组件/模式页专属选择器不外溢）
-│   │   └── fonts.css             # @font-face + data-font-lang 切换
+│   │   └── style.css             # 主样式（顶栏/布局/组件/字体族映射，模式页选择器不外溢）
+│   ├── img/pack-default.png      # 默认包图标（白底黑字 MCNeko / 字体生成器）
 │   ├── js/
 │   │   ├── app.js                # 唯一入口 module：只 import 编排，顶部注释写目录分工
+│   │   ├── font-loader.js        # IIFE：界面像素字体 fetch + FontFace（重试 ≤10，随 data-font-lang 切换）
 │   │   ├── icon-font.js          # IIFE：图标字体加载重试
 │   │   ├── boot-watchdog.js      # IIFE：模块启动失败自愈
 │   │   ├── clarity.js            # 统计（照搬）
@@ -314,7 +323,6 @@ f2mcjavarp/
 │   │   ├── pack/                 # 共享：JSZip 组包、mcmeta/manifest、下载、包图标（icon.js）
 │   │   ├── upload/               # 拖放/选择文件、字体 @font-face 注入预览
 │   │   └── ui/                   # tab 切换、参数表单、包图标预览（pack-icon.js）
-│   ├── img/pack-default.png      # 默认包图标（白底黑字 MCNeko / 字体生成器）
 │   └── vendor/
 │       ├── jszip/jszip.min.js + LICENSE      # 本地自托管（3d-totem libarries 惯例）
 │       └── filesaver/FileSaver.min.js + LICENSE
