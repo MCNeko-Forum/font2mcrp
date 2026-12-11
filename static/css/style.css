@@ -54,16 +54,27 @@ mdui-top-app-bar.topbar {
   background: rgb(var(--mdui-color-surface));
 }
 
+/* 品牌文字过长时省略，避免把右侧语言按钮挤出顶栏（与参考项目一致） */
 .brand {
+  display: block;
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 23px;
   font-weight: 800;
   line-height: 1.2;
   color: rgb(var(--mdui-color-primary));
 }
 
+.bar-spacer { flex: 1 1 0; min-width: 0; }
+
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 4px;
 }
 
