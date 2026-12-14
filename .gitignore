@@ -6,6 +6,12 @@ node_modules/
 .trae-html-share-packages/
 cjk.otf
 test.woff2
+*-debug.js
+
+# 压缩包不入库（项目备份、导出产物）
+*.7z
+*.zip
+*.rar
 
 # 系统杂项
 .DS_Store
