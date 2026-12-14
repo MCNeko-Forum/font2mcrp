@@ -8,12 +8,13 @@
   <meta name="description" content="在线把字体文件转换为 Minecraft 字体资源包，支持 Java 版 1.13+ 与基岩版。">
   <meta name="theme-color" content="#ff9800">
   <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2.1.4/mdui.css">
+  <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2/mdui.css">
   <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap">
-  <link rel="stylesheet" href="./static/css/style.css">
-  <script src="https://cdn.jsdmirror.com/npm/mdui@2.1.4/mdui.global.js"></script>
-  <script src="/static/js/clarity.js"></script>
+  <script src="https://cdn.jsdmirror.com/npm/mdui@2/mdui.global.js"></script>
   <script>mdui.setColorScheme('#ff9800');</script>
+  <link rel="stylesheet" href="./static/css/fonts.css">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <script src="/static/js/clarity.js"></script>
   <script src="./static/js/font-loader.js"></script>
 </head>
 <body>
@@ -35,7 +36,6 @@
           <mdui-menu-item value="lzh">文言</mdui-menu-item>
           <mdui-menu-item value="lzh_hans">简体文言</mdui-menu-item>
           <mdui-menu-item value="ja">日本語</mdui-menu-item>
-          <mdui-menu-item value="ja_cn">偽中国語</mdui-menu-item>
           <mdui-menu-item value="ko">한국어</mdui-menu-item>
           <mdui-menu-item value="en_us">English (US)</mdui-menu-item>
           <mdui-menu-item value="ru">Русский</mdui-menu-item>
@@ -50,7 +50,6 @@
     <section class="intro">
       <p class="eyebrow">MINECRAFT FONT PACK GENERATOR</p>
       <h1 data-i18n="appTitle">字体资源包生成器</h1>
-      <p data-i18n="pageDescription">在线把字体文件转换为 Minecraft 字体资源包，支持 Java 版 1.13+ 与基岩版。</p>
     </section>
 
     <div class="workspace">
@@ -179,13 +178,14 @@
   </main>
 
   <footer class="site-footer">
-    <!-- 声明独立一行，样式与参考项目一致的居中次要文字 -->
-    <span data-i18n="footerFirst">声明：本站与微软公司和 Mojang 无任何从属关系，所用的字体权利归各自的权利人所有</span><br>
-    <a class="footer-link" href="https://qm.qq.com/q/ToZtPXNRGS" target="_blank" rel="noopener" data-i18n="qqGroup">QQ群组</a>
-    <span class="footer-sep">|</span>
-    <a class="footer-link" href="https://www.mcneko.com/tools/" target="_blank" rel="noopener" data-i18n="moreTools">更多工具</a>
-    <span class="footer-sep">|</span>
-    <a class="footer-link" href="https://github.com/MCNeko-Forum/font2mcrp" target="_blank" rel="noopener noreferrer" data-i18n="githubRepo">GitHub</a>
+    <div><span data-i18n="footerFirst">声明：本站与微软公司和 Mojang 无任何从属关系，所用的字体权利归各自的权利人所有</span></div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://qm.qq.com/q/ToZtPXNRGS" target="_blank" rel="noopener noreferrer" data-i18n="qqGroup">QQ群组</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a class="footer-link" href="/tools/" data-i18n="moreTools">更多工具</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a class="footer-link" href="https://github.com/MCNeko-Forum/font2mcrp" target="_blank" rel="noopener noreferrer" data-i18n="githubRepo">GitHub</a>
+    </div>
   </footer>
 
   <mdui-snackbar id="app-snackbar" placement="bottom"></mdui-snackbar>

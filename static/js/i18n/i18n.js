@@ -1,11 +1,11 @@
-// i18n 主模块：13 语言、Cookie 跨标签页同步、?lang= 参数、lzh_hans 派生。
+// i18n 主模块：12 语言、Cookie 跨标签页同步、?lang= 参数、lzh_hans 派生。
 // 机制完全参照 minecraft-skin-pack-creator / cube-3d-text。
 
 import { toSimplified } from './simplified.js';
 
 export const LANGUAGE_ORDER = [
   'zh_hans', 'zh_meme', 'zh_hant', 'yue', 'lzh',
-  'ja', 'ja_cn', 'ko', 'en_us', 'ru', 'id', 'de'
+  'ja', 'ko', 'en_us', 'ru', 'id', 'de'
 ];
 
 const derivedLanguages = { lzh_hans: 'lzh' };
@@ -19,7 +19,7 @@ let languageTicket = 0;
 export const locales = {
   zh_hans: 'zh-CN', zh_meme: 'zh-CN', zh_hant: 'zh-TW',
   yue: 'yue-Hant-HK', lzh: 'lzh-Hant', lzh_hans: 'lzh-Hans',
-  ja: 'ja-JP', ja_cn: 'ja-CN', ko: 'ko-KR',
+  ja: 'ja-JP', ko: 'ko-KR',
   en_us: 'en-US', ru: 'ru-RU', id: 'id-ID', de: 'de-DE'
 };
 
@@ -94,7 +94,6 @@ export function matchLanguageParam(value) {
   const tag = String(value).toLowerCase().replace(/-/g, '_');
   if (tag === 'lzh_hant' || tag === 'lzh') return 'lzh';
   if (tag === 'lzh_hans' || tag === 'lzh_cn' || tag === 'lzh_sg') return 'lzh_hans';
-  if (tag === 'ja_cn') return 'ja_cn';
   if (derivedLanguages[tag] || LANGUAGE_ORDER.includes(tag)) return tag;
   const head = tag.split('_')[0];
   if (!languageParamHeads.includes(head)) return '';
@@ -194,7 +193,7 @@ async function loadDictionary(code) {
 
 const languageNameKeys = {
   zh_hans: 'hans', zh_meme: 'meme', zh_hant: 'hant', yue: 'yue', lzh: 'lzh',
-  ja: 'ja', ja_cn: 'ja_cn', ko: 'ko', en_us: 'en_us', ru: 'ru', id: 'id', de: 'de'
+  ja: 'ja', ko: 'ko', en_us: 'en_us', ru: 'ru', id: 'id', de: 'de'
 };
 
 // 简体文言没有独立词条名，菜单里直接用固定名称，其余语言取当前词典的语言名。

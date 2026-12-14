@@ -51,7 +51,7 @@
 
   // 与 style.css 中 --fusion-pixel-font 的按语言字形规则保持一致
   function fontsForLang(lang) {
-    if (lang === 'ja' || lang === 'ja_cn') return ['FusionPixelJA', 'FusionFallbackJA'];
+    if (lang === 'ja') return ['FusionPixelJA', 'FusionFallbackJA'];
     if (lang === 'zh_hant' || lang === 'yue' || lang === 'lzh') return ['FusionPixelHant', 'FusionFallbackHant'];
     return ['FusionPixelHans', 'FusionFallbackHans'];
   }

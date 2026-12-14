@@ -2,35 +2,11 @@
 
 :root { color-scheme: dark; }
 
-/* 界面字体：fusion-pixel 像素字体，与参考项目一致，按当前界面语言的区域字形切换。
-   字体本体由 static/js/font-loader.js 通过 fetch + FontFace 加载，这里只声明字体族映射。 */
-:root {
-  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
-}
-
-:root[data-font-lang="ja"], :root[data-font-lang="ja_cn"] {
-  --fusion-pixel-font: 'FusionPixelJA', 'FusionFallbackJA', "Microsoft YaHei", sans-serif;
-}
-
-:root[data-font-lang="zh_hant"], :root[data-font-lang="yue"], :root[data-font-lang="lzh"] {
-  --fusion-pixel-font: 'FusionPixelHant', 'FusionFallbackHant', "Microsoft YaHei", sans-serif;
-}
-
-:root[data-font-lang="zh_hans"], :root[data-font-lang="lzh_hans"] {
-  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
-}
-
-:root[data-font-lang="ko"] {
-  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', 'Malgun Gothic', "Microsoft YaHei", sans-serif;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: var(--fusion-pixel-font);
-  font-weight: normal; /* 像素字体无多级字重，固定 normal 防合成加粗发虚 */
   background-color: rgb(var(--mdui-color-background, 28, 27, 31));
   color: rgb(var(--mdui-color-on-background, 230, 225, 229));
 }
@@ -38,16 +14,13 @@ body {
 /* 与参考项目一致：全局 border-box，width:100% + padding 不再撑出横向滚动条 */
 * { box-sizing: border-box; }
 
-button, input, textarea, select {
-  font-family: var(--fusion-pixel-font);
-  font-weight: normal;
-}
-
 /* 顶栏：sticky 固定，品牌标题用主色加粗 */
 mdui-top-app-bar.topbar {
   position: sticky;
   top: 0;
   z-index: 30;
+  display: flex;
+  align-items: center;
   min-height: 72px;
   padding: 16px 34px;
   gap: 16px;
@@ -129,7 +102,7 @@ mdui-select::part(menu) {
 
 .intro h1 { margin: 8px 0; font-size: 38px; line-height: 1.2; }
 
-.intro p {
+.intro p:not(.eyebrow) {
   max-width: 680px;
   line-height: 1.7;
   color: rgb(var(--mdui-color-on-surface-variant));
@@ -258,8 +231,9 @@ mdui-tab-panel { width: 100%; min-width: 0; }
 
 .stage canvas { max-width: 100%; height: auto; image-rendering: pixelated; }
 
-/* 页脚：声明（独立一行）与 QQ群组 | 更多工具 */
+/* 页脚：声明一行 + 链接一行（QQ群组、更多工具 固定在最前），链接统一常显下划线 */
 .site-footer {
+  width: 100%;
   margin-top: auto;
   text-align: center;
   padding: 20px 34px;
@@ -269,9 +243,11 @@ mdui-tab-panel { width: 100%; min-width: 0; }
   color: rgb(var(--mdui-color-on-surface-variant));
 }
 
-.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a, .footer-link { color: inherit; text-decoration: underline; }
 
 .footer-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+
+.footer-links { margin-top: 4px; }
 
 .footer-sep { margin: 0 .55em; }
 
@@ -283,6 +259,10 @@ mdui-tab-panel { width: 100%; min-width: 0; }
 @media (max-width: 720px) {
   /* 与参考项目一致：小屏禁止横向滚动，单列改回普通块布局 */
   html, body { overflow-x: clip; }
+
+  /* 与其它工具一致：小屏整站缩到 94%，字号、按钮、图标和间距一起变小；
+     zoom 只改显示尺寸，不影响生成的资源包。 */
+  html { zoom: .94; }
 
   mdui-top-app-bar.topbar { min-height: 56px; padding: 10px 12px; }
 

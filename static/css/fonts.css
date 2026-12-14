@@ -1,0 +1,30 @@
+/* 界面字体：fusion-pixel 像素字体，与参考项目一致，按当前界面语言的区域字形切换。
+   html[data-font-lang] 由 static/js/i18n/i18n.js 在语言初始化与切换时写入：
+   ja → ja 字形；zh_hant / yue / lzh → zh_hant 字形；
+   ko → 简体字形 + 系统韩文字体；其余 → zh_hans 字形（简体兜底）。
+   字体本体由 static/js/font-loader.js 通过 fetch + FontFace 加载，这里只声明字体族映射。 */
+:root {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
+}
+
+:root[data-font-lang="ja"] {
+  --fusion-pixel-font: 'FusionPixelJA', 'FusionFallbackJA', "Microsoft YaHei", sans-serif;
+}
+
+:root[data-font-lang="zh_hant"], :root[data-font-lang="yue"], :root[data-font-lang="lzh"] {
+  --fusion-pixel-font: 'FusionPixelHant', 'FusionFallbackHant', "Microsoft YaHei", sans-serif;
+}
+
+:root[data-font-lang="zh_hans"], :root[data-font-lang="lzh_hans"] {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
+}
+
+:root[data-font-lang="ko"] {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', 'Malgun Gothic', "Microsoft YaHei", sans-serif;
+}
+
+/* 像素字体无多级字重，固定 normal 防合成加粗发虚 */
+body, button, input, textarea, select {
+  font-family: var(--fusion-pixel-font);
+  font-weight: normal;
+}

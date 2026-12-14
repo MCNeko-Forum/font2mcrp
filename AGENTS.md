@@ -212,14 +212,14 @@ Google Material Symbols Outlined（连字图标字体），与参考项目完全
   - `FusionFallbackJA` ← Unifont-JP.woff2
 - 失败重试：超时 15s、间隔 1s、最多 10 次；成功后不再重复请求
 - 启动即按 `data-font-lang` 加载当前语言所需字体，并用 MutationObserver 监听 `data-font-lang` 变化追加加载：
-  - `ja` / `ja_cn` → JA + FallbackJA
+  - `ja` → JA + FallbackJA
   - `zh_hant` / `yue` / `lzh` → Hant + FallbackHant
   - 其余（含 `zh_hans` / `zh_meme` / `lzh_hans` / `ko`）→ Hans + FallbackHans
 
 `static/css/style.css` 只声明字体族映射（不写 @font-face）：
 
 - `:root{--fusion-pixel-font:'FusionPixelHans','FusionFallbackHans',"Microsoft YaHei",sans-serif}`，按 `html[data-font-lang]` 切换区域字形：
-  - `ja` / `ja_cn` → `'FusionPixelJA','FusionFallbackJA'` + 日文字形
+  - `ja` → `'FusionPixelJA','FusionFallbackJA'` + 日文字形
   - `zh_hant` / `yue` / `lzh` → Hant 字形
   - `zh_hans` / `zh_meme` / `lzh_hans` → Hans 字形
   - `ko` → Hans 字形 + `'Malgun Gothic'`
@@ -229,15 +229,15 @@ Google Material Symbols Outlined（连字图标字体），与参考项目完全
 
 ## 六、语言机制（i18n）——必须与参考项目完全一致
 
-### 6.1 语言清单（13 种，顺序与菜单一致）
+### 6.1 语言清单（12 种，顺序与菜单一致）
 
-`zh_hans`（简体中文）、`zh_meme`（ abstract 抽象 meme 话）、`zh_hant`（繁體中文）、`yue`（粵語）、`lzh`（文言）、`lzh_hans`（简体文言，由 lzh 派生，不维护独立文件）、`ja`（日本語）、`ja_cn`（日本語（偽中国語））、`ko`（한국어）、`en_us`（English (US)）、`ru`（Русский）、`id`（Bahasa Indonesia）、`de`（Deutsch）
+`zh_hans`（简体中文）、`zh_meme`（ abstract 抽象 meme 话）、`zh_hant`（繁體中文）、`yue`（粵語）、`lzh`（文言）、`lzh_hans`（简体文言，由 lzh 派生，不维护独立文件）、`ja`（日本語）、`ko`（한국어）、`en_us`（English (US)）、`ru`（Русский）、`id`（Bahasa Indonesia）、`de`（Deutsch）
 
 ### 6.2 文件组织
 
 - `static/js/i18n/i18n.js`（主模块，参照 minecraft-skin-pack-creator 的 ES module 版 359 行实现）+ `static/js/i18n/simplified.js`（繁→简逐字转换）
-- 词典 `static/js/i18n/<code>.json`，维护 zh_hans/zh_meme/zh_hant/yue/lzh/ja/ja_cn/ko/en_us/ru/id/de 共 12 份；`lzh_hans` 经 `derivedLanguages = { lzh_hans: 'lzh' }` 加载后逐值 `toSimplified()`
-- locale 映射：zh_hans→zh-CN、zh_meme→zh-CN、zh_hant→zh-TW、yue→yue-Hant-HK、lzh→lzh-Hant、lzh_hans→lzh-Hans、ja→ja-JP、ja_cn→ja-CN、ko→ko-KR、en_us→en-US、ru→ru-RU、id→id-ID、de→de-DE
+- 词典 `static/js/i18n/<code>.json`，维护 zh_hans/zh_meme/zh_hant/yue/lzh/ja/ko/en_us/ru/id/de 共 11 份；`lzh_hans` 经 `derivedLanguages = { lzh_hans: 'lzh' }` 加载后逐值 `toSimplified()`
+- locale 映射：zh_hans→zh-CN、zh_meme→zh-CN、zh_hant→zh-TW、yue→yue-Hant-HK、lzh→lzh-Hant、lzh_hans→lzh-Hans、ja→ja-JP、ko→ko-KR、en_us→en-US、ru→ru-RU、id→id-ID、de→de-DE
 
 ### 6.3 机制要点（照抄参考项目）
 
@@ -247,9 +247,9 @@ Google Material Symbols Outlined（连字图标字体），与参考项目完全
 - 初始语言优先级：`?lang=` URL 参数 → 共享 Cookie → `navigator.languages` 匹配 → 失败回退 `zh_hans`。自动选择不写 Cookie
 - Cookie：`mcnekoLanguage`（Max-Age 一年，Path=/，SameSite=Lax，Secure）+ localStorage `mcnekoLanguageSync`（值 `code:timestamp`，storage/visibilitychange/focus 跨标签页同步）；legacy cookies `wallpaperLanguage/achievementLanguage/langKeyLanguage/skinpackLanguage` 读到即迁移提升
 - `matchLanguage(tags)`：yue/zh-yue→yue；zh-meme→zh_meme；zh（Hant/TW/HK/MO→zh_hant，否则 zh_hans）；ja→ja；ko→ko；en→en_us；ru→ru；de→de；id|in→id；文言 `lzh` 不在自动识别范围，只能菜单手动选
-- `matchLanguageParam(value)`：`-`→`_` 归一、`lzh_hant`→lzh、BCP47 标签匹配、`ja-cn`→ja_cn
+- `matchLanguageParam(value)`：`-`→`_` 归一、`lzh_hant`→lzh、BCP47 标签匹配
 - `syncLanguageParam(code)`：`history.replaceState` 始终同步 `?lang=`
-- 语言菜单：顶栏 `mdui-dropdown.language-dropdown`（trigger 为 icon-only text 按钮内嵌 `mdui-tooltip` + translate 图标）+ `mdui-menu.language-menu selects="single"`，13 个 `mdui-menu-item`；`.language-menu{max-height:min(60vh,360px);overflow-y:auto;overscroll-behavior:contain}`；失败时 `mdui.snackbar({message: t('languageFailed',{reason})})`
+- 语言菜单：顶栏 `mdui-dropdown.language-dropdown`（trigger 为 icon-only text 按钮内嵌 `mdui-tooltip` + translate 图标）+ `mdui-menu.language-menu selects="single"`，12 个 `mdui-menu-item`；`.language-menu{max-height:min(60vh,360px);overflow-y:auto;overscroll-behavior:contain}`；失败时 `mdui.snackbar({message: t('languageFailed',{reason})})`
 - `updatePageMeta(titleKey, descriptionKey)`：写 `<html lang>`、`dataset.fontLang`、title = `${t(titleKey)} - Minecraft(我的世界)MCNeko中文论坛`、meta description
 - 文言数字：`displayNumber(value)` 仅对 lzh/lzh_hans 把阿拉伯数字转汉字（〇…九、十百千、萬億，小数用 `·`）
 
@@ -357,7 +357,7 @@ f2mcjavarp/
 
 ## 十、验收清单
 
-- [ ] 13 语言全部翻译到位，切换即时生效且跨标签页同步；lzh_hans 由 lzh 派生
+- [ ] 12 语言全部翻译到位，切换即时生效且跨标签页同步；lzh_hans 由 lzh 派生
 - [ ] 界面字体随语言切换区域字形；像素字体固定 normal 字重
 - [ ] FontCraft：拖放/点击上传、6 参数 + 图标替换 + 描述、全部版本（1.13 ~ 26.3，含最新 97.1 min/max_format 字段）、zip 下载、otf 提示；woff/woff2（及 1.20.5+ 的 otf）自动转 ttf；字体回退 provider 实测并回填文档
 - [ ] Classic：ttf/otf/woff/woff2 全格式、逐页绘制可停止/重置、JE（unicode_page + glyph_sizes.bin + pack.mcmeta）与 BE（glyph_XX + manifest.json + mcpack）两种输出、进度文案
