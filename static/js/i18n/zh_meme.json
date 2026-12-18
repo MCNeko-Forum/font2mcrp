@@ -63,6 +63,7 @@
   "statusProgress": "Process {page} ({percent}%)",
   "statusLang": "界面已切换为抽象话",
   "footerFirst": "声明：本站和巨硬、Bugjump 没有半毛钱关系，用的字体版权归各自作者所有",
+  "footerOperated": "本站由 <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a> 运营",
   "qqGroup": "QQ群组",
   "moreTools": "更多工具",
   "githubRepo": "GitHub",

@@ -63,6 +63,7 @@
   "statusProgress": "方治 {page} 區（{percent}%）",
   "statusLang": "界面已易為文言",
   "footerFirst": "佈告：斯站與微軟之公司暨魔贊，咸無所隸屬；所用字體之權，各歸其主",
+  "footerOperated": "由 <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a> 掌之",
   "qqGroup": "QQ群組",
   "moreTools": "更多工具",
   "githubRepo": "GitHub",

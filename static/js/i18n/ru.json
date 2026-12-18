@@ -1,6 +1,6 @@
 {
-  "appTitle": "Генератор шрифтовых пакетов Майнкрафта",
-  "pageDescription": "Конвертируйте шрифты в пакеты шрифтов Майнкрафта онлайн. Поддержка Java 1.13+ и Bedrock.",
+  "appTitle": "Генератор шрифтовых пакетов Minecraft",
+  "pageDescription": "Конвертируйте шрифты в пакеты шрифтов Minecraft онлайн. Поддержка Java 1.13+ и Bedrock.",
   "language": "Язык: {name}",
   "languageFailed": "Не удалось загрузить языковые ресурсы: {reason}. Проверьте подключение к сети и попробуйте снова.",
   "hans": "简体中文",
@@ -62,6 +62,7 @@
   "statusFinish": "Упаковка...",
   "statusLang": "Интерфейс переключён на русский",
   "footerFirst": "Заявление: этот сайт не связан с Microsoft и Mojang. Права на используемые шрифты принадлежат их правообладателям.",
+  "footerOperated": "Управляется <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a>",
   "qqGroup": "Группа QQ",
   "moreTools": "Другие инструменты",
   "githubRepo": "GitHub",
@@ -69,5 +70,5 @@
   "invalidFont": "Недействительный файл шрифта",
   "convertFailed": "Не удалось конвертировать шрифт: {reason}",
   "packGenerated": "Создано {name}",
-  "metaKeywords": "Minecraft,Font,Resource Pack,Генератор шрифтовых пакетов Майнкрафта"
+  "metaKeywords": "Minecraft,Font,Resource Pack,Генератор шрифтовых пакетов Minecraft"
 }

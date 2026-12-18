@@ -338,7 +338,7 @@ f2mcjavarp/
 - server.js：Express 4，`"type": "module"`
 - HTTPS 证书：`D:/mkcert/localhost.pem` 与 `D:/mkcert/localhost-key.pem`
 - 证书不存在时自动退化为**仅 HTTP**：HTTP 端口直接提供页面（不做跳转），阻止启动失败
-- 端口：禁用 80、443、8080、8443、8888 及附近数字。本项目使用 **HTTPS 9667 / HTTP 9666**（两端口接近，且不与已启用服务冲突）
+- 端口：禁用 80、443、8080、8443、8888 及附近数字。本项目使用 **HTTPS 9665 / HTTP 9664**（两端口接近，且不与已启用服务冲突）
 - HTTP → HTTPS 跳转必须**按请求主机名**重定向（`https://${req.hostname}:${httpsPort}${req.url}`），不得硬编码 localhost；不支持 HTTPS 的场景不跳转、保留 HTTP
 - 启动守卫 `if (process.argv[1] === fileURLToPath(import.meta.url))` 便于被检查脚本 import
 - 静态目录挂载与 404 回退 404.html，参照 mc-skin-wallpapers-creator server.js
@@ -366,5 +366,5 @@ f2mcjavarp/
 - [ ] 平台选基岩版时「游戏版本」整行隐藏（display:none），同行描述格式撑满
 - [ ] 表单字段最窄 180px：窄屏（320/360）下每字段独占一行、无横向溢出
 - [ ] 包图标未手动替换时按 2.4 规则由字体生成（白底黑字两行，包名 > 字体名 > 文件名；第二行「字体包」随语言）；无名称/异常回退 `static/img/pack-default.png`
-- [ ] 本地 https://localhost:9667 可用，http://<任意主机名>:9666 按主机名跳 HTTPS
+- [ ] 本地 https://localhost:9665 可用，http://<任意主机名>:9664 按主机名跳 HTTPS
 - [ ] Chrome 85 / Firefox 79 / Safari 14.1 基线：不用顶层 await、OffscreenCanvas、createImageBitmap；WeakRef/Object.hasOwn 有降级

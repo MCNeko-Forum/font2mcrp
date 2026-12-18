@@ -63,6 +63,7 @@
   "statusProgress": "Process {page} ({percent}%)",
   "statusLang": "Interface switched to English",
   "footerFirst": "Disclaimer: this site is not affiliated with Microsoft or Mojang. All fonts used remain the property of their respective owners.",
+  "footerOperated": "Operated by <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a>",
   "qqGroup": "QQ Group",
   "moreTools": "More Tools",
   "githubRepo": "GitHub",

@@ -217,6 +217,10 @@ export function bindStaticText(root = document) {
     el.textContent = t(el.getAttribute('data-i18n'), params);
   });
   root.querySelectorAll('[data-i18n-aria-label]').forEach(el => bind(el, 'aria-label', t(el.getAttribute('data-i18n-aria-label'))));
+  // 含标签的文案（例如页脚署名里的链接）按 HTML 写入，避免显示成纯文本
+  root.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
   for (const attr of I18N_ATTRS.slice(1)) {
     root.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => {
       const params = {};
@@ -252,13 +256,47 @@ export function onLanguageChange(listener) {
   return () => languageListeners.delete(listener);
 }
 
+// Open Graph 的 og:locale 取值，与壁纸生成器的 SEO 规则一致
+const OG_LOCALES = {
+  zh_hans: 'zh_CN', zh_meme: 'zh_CN', zh_hant: 'zh_TW', yue: 'yue_HK',
+  lzh: 'lzh', lzh_hans: 'lzh_Hans', ja: 'ja_JP', ko: 'ko_KR',
+  en_us: 'en_US', ru: 'ru_RU', id: 'id_ID', de: 'de_DE'
+};
+
+function setMetaContent(selector, value) {
+  if (typeof value !== 'string' || value === '') return;
+  const element = document.querySelector(selector);
+  if (element) element.setAttribute('content', value);
+}
+
 export function updatePageMeta(titleKey, descriptionKey) {
   document.documentElement.lang = locales[language] || 'zh-CN';
   document.documentElement.dataset.fontLang = isLanguage(language) ? language : '';
-  if (titleKey) document.title = `${t(titleKey)} - Minecraft(我的世界)MCNeko中文论坛`;
-  if (descriptionKey) {
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = t(descriptionKey);
+  // 标题结尾与壁纸生成器保持一致，统一带上站点署名后缀。
+  const title = titleKey ? `${t(titleKey)} - Minecraft(我的世界)MCNeko中文论坛` : '';
+  const description = descriptionKey ? t(descriptionKey) : '';
+  if (title) {
+    document.title = title;
+    setMetaContent('meta[property="og:title"]', title);
+    setMetaContent('meta[name="twitter:title"]', title);
+  }
+  if (description) {
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[name="twitter:description"]', description);
+  }
+  // 整组 SEO 元信息随语言同步，结构对齐壁纸生成器 / 成就生成器
+  setMetaContent('meta[name="keywords"]', t('metaKeywords'));
+  setMetaContent('meta[property="og:site_name"]', t('appTitle'));
+  setMetaContent('meta[property="og:locale"]', OG_LOCALES[language]);
+  const structured = document.getElementById('structuredData');
+  if (structured) {
+    try {
+      const data = JSON.parse(structured.textContent);
+      data.name = t('appTitle');
+      if (description) data.description = description;
+      structured.textContent = JSON.stringify(data);
+    } catch { /* JSON-LD 解析失败时保留静态内容 */ }
   }
 }
 

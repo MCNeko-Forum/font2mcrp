@@ -63,6 +63,7 @@
   "statusProgress": "Process {page} ({percent}%)",
   "statusLang": "介面已切換為繁體中文",
   "footerFirst": "聲明：本站與微軟公司及 Mojang 無任何從屬關係，所用字體權利歸各自權利人所有",
+  "footerOperated": "由 <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a> 營運",
   "qqGroup": "QQ群組",
   "moreTools": "更多工具",
   "githubRepo": "GitHub",

@@ -63,6 +63,7 @@
   "statusProgress": "Process {page} ({percent}%)",
   "statusLang": "Oberfläche auf Deutsch umgestellt",
   "footerFirst": "Hinweis: Diese Website steht in keiner Verbindung zu Microsoft oder Mojang. Die Rechte an den verwendeten Schriften liegen bei den jeweiligen Rechteinhabern.",
+  "footerOperated": "Betrieben von <a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a>",
   "qqGroup": "QQ-Gruppe",
   "moreTools": "Weitere Werkzeuge",
   "githubRepo": "GitHub",

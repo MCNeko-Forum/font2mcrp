@@ -1,59 +1,61 @@
-# 我的世界字体资源包生成器
+# Minecraft Font Resource Pack Generator
 
-一个纯前端的《我的世界》字体资源包生成工具：在浏览器里上传字体文件，填好参数，一键导出 Java 版或基岩版可直接使用的字体资源包（`.zip` / `.mcpack`），无需安装任何程序，也不会把字体上传到服务器。
+**English** | [简体中文](readme/README_ZH_HANS.md) | [梗体中文](readme/README_ZH_MEME.md) | [繁體中文](readme/README_ZH_HANT.md) | [粵語](readme/README_YUE.md) | [日本語](readme/README_JA.md) | [한국어](readme/README_KO.md) | [Русский](readme/README_RU.md) | [Bahasa Indonesia](readme/README_ID.md) | [Deutsch](readme/README_DE.md)
 
-## 功能特性
+A pure frontend Minecraft font resource pack generator: upload a font file in your browser, fill in the parameters, and export a font resource pack (`.zip` / `.mcpack`) ready to use in Java Edition or Bedrock Edition with one click. Nothing needs to be installed, and your fonts are never uploaded to a server.
 
-- **两种模式** — 顶部 tab 切换「Java版 1.13+」（ttf 提供器）与「Java版 1.13- / 基岩版」（位图字体），单页面内完成。
-- **多格式字体** — 支持 ttf、otf、woff、woff2；woff/woff2 自动转换为 ttf，Java 1.20.5+ 的 otf 也会自动转成 ttf。
-- **全版本覆盖** — 游戏版本可选 1.13 ~ 26.3，自动写入对应版本的 `pack.mcmeta`（1.21.9+ 使用 `min_format`/`max_format` 新格式，旧版本使用 `pack_format` + `supported_formats`），不弹「损坏 / 不兼容」提示。
-- **自动包图标** — 未上传图标时按「包名 → 字体名」用上传字体绘制白底黑字图标（第一行名称，第二行「字体包」），并随参数实时刷新；也可点击或拖放任意图片自定义（自动转 PNG）。
-- **包名与描述自定义** — 可自定义下载文件名（基岩版同时作为游戏内包名）与资源包描述。
-- **位图模式导出** — 逐页绘制 256 页字符：Java 版 1.13 前生成 `unicode_page_*.png` + `glyph_sizes.bin`，基岩版生成 `glyph_XX.png` + `manifest.json`（`.mcpack`）。
-- **12 种界面语言** — 简体中文、梗体中文、繁體中文、粵語、文言、日本語、한국어、English、Русский、Bahasa Indonesia、Deutsch 等，切换即时生效。
-- **生成进度与取消** — 转换与打包过程在按钮上显示进度和码位页码，可二次确认后取消。
+## Features
 
-## 使用方法
+- **Two modes** — Switch between "Java Edition 1.13+" (ttf provider) and "Java Edition 1.13- / Bedrock Edition" (bitmap font) with the tabs at the top — all in a single page.
+- **Multiple font formats** — Supports ttf, otf, woff, and woff2; woff/woff2 are automatically converted to ttf, and otf fonts for Java 1.20.5+ are also automatically converted to ttf.
+- **Full version coverage** — Game versions from 1.13 to 26.3 are available, writing the corresponding `pack.mcmeta` (1.21.9+ uses the new `min_format`/`max_format` format, older versions use `pack_format` + `supported_formats`), so no "broken / incompatible" warnings appear.
+- **Automatic pack icon** — If no icon is uploaded, an icon is drawn with the uploaded font as black text on a white background following "pack name → font name" (first line: name, second line: "Font Pack"), and refreshes in real time as parameters change. You can also click or drag and drop any image to customize it (automatically converted to PNG).
+- **Custom pack name and description** — Customize the download file name (also used as the in-game pack name for Bedrock Edition) and the resource pack description.
+- **Bitmap mode export** — Draws 256 pages of characters: Java Edition before 1.13 generates `unicode_page_*.png` + `glyph_sizes.bin`, while Bedrock Edition generates `glyph_XX.png` + `manifest.json` (`.mcpack`).
+- **12 UI languages** — Simplified Chinese, Chinese (meme), Traditional Chinese, Cantonese, Literary Chinese, Japanese, Korean, English, Russian, Bahasa Indonesia, German, etc., with instant switching.
+- **Generation progress and cancellation** — Conversion and packaging show progress and code point/page numbers on the button, and can be cancelled after a confirmation.
 
-1. 用浏览器打开页面（需 https 或 localhost 环境）。
-2. 选择输出模式：
-   - 「Java版 1.13+」：适合 1.13 及以上的 Java 版；
-   - 「Java版 1.13- / 基岩版」：适合 1.13 以前的 Java 版，面板内再选「基岩版」即导出 `.mcpack`。
-3. 把字体文件拖放到上传区，或点击上传区选择文件。
-4. 按需填写参数（游戏版本、偏移、大小、分辨率等），可自定义包名、描述与包图标。
-5. 点击「点此生成！」，等待进度完成后自动下载资源包。
-6. 安装到游戏：
-   - Java 版：把 `.zip` 放进 `.minecraft/resourcepacks`，在「选项 → 资源包」中启用；
-   - 基岩版：双击 `.mcpack` 导入，或在游戏内「设置 → 全局资源」中启用。
+## Usage
 
-## 本地开发
+1. Open the page in a browser (requires https or localhost).
+2. Choose the output mode:
+   - "Java Edition 1.13+": for Java Edition 1.13 and later;
+   - "Java Edition 1.13- / Bedrock Edition": for Java Edition before 1.13; select "Bedrock Edition" in the panel to export `.mcpack`.
+3. Drag and drop a font file onto the upload area, or click the upload area to select a file.
+4. Fill in parameters as needed (game version, offset, size, resolution, etc.), and optionally customize the pack name, description, and pack icon.
+5. Click "Generate!" and wait for the progress to finish; the resource pack downloads automatically.
+6. Install in the game:
+   - Java Edition: put the `.zip` into `.minecraft/resourcepacks` and enable it in "Options → Resource Packs";
+   - Bedrock Edition: double-click the `.mcpack` to import it, or enable it in the in-game "Settings → Global Resources".
+
+## Local Development
 
 ```powershell
 npm install
-npm run dev   # 启动 https://localhost:9667 与 http://localhost:9666（HTTP 按主机名跳转 HTTPS）
+npm run dev   # Starts https://localhost:9665 and http://localhost:9664 (HTTP redirects to HTTPS by hostname)
 ```
 
-本地 HTTPS 需要 证书，默认读取：
+Local HTTPS requires certificates, read by default from:
 
 ```text
 D:/mkcert/localhost.pem
 D:/mkcert/localhost-key.pem
 ```
 
-浏览器打开 `https://localhost:9667/` 即可（首次访问需信任本地证书）。如果证书不存在，服务器会自动退化为仅 HTTP，改用 <http://localhost:9666/> 访问即可。项目也可直接部署到任意静态服务器，无需 Node 运行时。
+Open `https://localhost:9665/` in a browser (you need to trust the local certificate on first visit). If the certificates do not exist, the server automatically falls back to HTTP-only; use <http://localhost:9664/> instead. The project can also be deployed directly to any static server without a Node runtime.
 
-## 技术栈
+## Tech Stack
 
-- [MDUI 2](https://www.mdui.org/) — Material Design 3 组件库（CDN）
-- [JSZip](https://stuk.github.io/jszip/) + [FileSaver.js](https://github.com/eligrey/FileSaver.js) — 本地自托管，负责打包与下载
-- wawoff2（WASM）+ fonteditor-core — 在 Web Worker 中完成 woff/woff2 解压与 otf→ttf 转换（CDN 加载）
-- 原生 HTML + CSS + ES Module，无构建步骤；浏览器基线 Chrome 85+ / Firefox 79+ / Safari 14.1+
+- [MDUI 2](https://www.mdui.org/) — Material Design 3 component library (CDN)
+- [JSZip](https://stuk.github.io/jszip/) + [FileSaver.js](https://github.com/eligrey/FileSaver.js) — self-hosted locally for packaging and downloading
+- wawoff2 (WASM) + fonteditor-core — decompress woff/woff2 and convert otf→ttf in a Web Worker (loaded from CDN)
+- Native HTML + CSS + ES Modules, no build step; browser baseline Chrome 85+ / Firefox 79+ / Safari 14.1+
 
-## 相关链接
+## Related Links
 
-- 参考项目：FontCraft（作者 devbobcorn）<https://codepen.io/devbobcorn/full/YzZMZvV>
-- 在线使用：<https://www.mcneko.com/tools/fontpack>
+- Reference project: FontCraft (by devbobcorn) <https://codepen.io/devbobcorn/full/YzZMZvV>
+- Online: <https://www.mcneko.com/tools/fontpack>
 
-## 许可证
+## License
 
-本项目基于 [MIT License](LICENSE) 开源。
+This project is licensed under the [MIT License](./LICENSE).

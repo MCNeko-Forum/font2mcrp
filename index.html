@@ -5,8 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的世界字体资源包生成器 - Minecraft(我的世界)MCNeko中文论坛</title>
-  <meta name="description" content="在线把字体文件转换为 Minecraft 字体资源包，支持 Java 版 1.13+ 与基岩版。">
+  <meta name="description" content="在线把字体文件转换为我的世界字体资源包，支持 Java 版 1.13+ 与基岩版。">
+  <meta name="keywords" content="Minecraft,Font,Resource Pack,我的世界字体资源包生成器">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ff9800">
+  <link rel="canonical" href="https://www.mcneko.com/tools/fontpack/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="我的世界字体资源包生成器">
+  <meta property="og:url" content="https://www.mcneko.com/tools/fontpack/">
+  <meta property="og:title" content="我的世界字体资源包生成器 - Minecraft(我的世界)MCNeko中文论坛">
+  <meta property="og:description" content="在线把字体文件转换为我的世界字体资源包，支持 Java 版 1.13+ 与基岩版。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="我的世界字体资源包生成器 - Minecraft(我的世界)MCNeko中文论坛">
+  <meta name="twitter:description" content="在线把字体文件转换为我的世界字体资源包，支持 Java 版 1.13+ 与基岩版。">
+  <script id="structuredData" type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"我的世界字体资源包生成器","url":"https://www.mcneko.com/tools/fontpack/","description":"在线把字体文件转换为我的世界字体资源包，支持 Java 版 1.13+ 与基岩版。","applicationCategory":"UtilityApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":["zh-CN","zh-TW","yue-Hant-HK","lzh-Hant","lzh-Hans","ja-JP","ko-KR","en-US","ru-RU","id-ID","de-DE"]}</script>
   <link rel="preconnect" href="https://cdn.jsdmirror.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2/mdui.css">
   <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap">
@@ -21,8 +34,8 @@
   <noscript><p class="noscript">此工具需要启用 JavaScript 才能使用。</p></noscript>
 
   <mdui-top-app-bar class="topbar" variant="small" scroll-behavior="elevate">
-    <span class="brand" data-i18n="appTitle">字体资源包生成器</span>
-    <mdui-top-app-bar-title class="bar-spacer"></mdui-top-app-bar-title>
+    <mdui-top-app-bar-title class="brand" data-i18n="appTitle">字体资源包生成器</mdui-top-app-bar-title>
+    <div class="bar-spacer"></div>
     <div class="topbar-actions">
       <mdui-dropdown class="language-dropdown">
         <mdui-button slot="trigger" variant="text" icon-only>
@@ -89,9 +102,9 @@
                 <!-- 包图标：未上传时按包名/字体实时生成预览，点击或拖放 PNG 可自定义 -->
                 <div class="row">
                   <div class="pack-icon-row">
-                    <div class="pack-icon-preview" id="modernIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
+                    <mdui-card clickable class="pack-icon-preview" id="modernIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
                       <img id="modernIconImg" alt="">
-                    </div>
+                    </mdui-card>
                     <p class="dim pack-icon-hint" data-i18n="iconHint">点击或拖放图片自定义图标；未上传时按包名与字体自动生成</p>
                     <input type="file" id="modernIconInput" accept="image/*" hidden>
                   </div>
@@ -132,9 +145,9 @@
                 <!-- 包图标：未上传时按包名/字体实时生成预览，点击或拖放 PNG 可自定义 -->
                 <div class="row">
                   <div class="pack-icon-row">
-                    <div class="pack-icon-preview" id="classicIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
+                    <mdui-card clickable class="pack-icon-preview" id="classicIconPreview" role="button" tabindex="0" data-i18n-aria-label="paramIcon">
                       <img id="classicIconImg" alt="">
-                    </div>
+                    </mdui-card>
                     <p class="dim pack-icon-hint" data-i18n="iconHint">点击或拖放图片自定义图标；未上传时按包名与字体自动生成</p>
                     <input type="file" id="classicIconInput" accept="image/*" hidden>
                   </div>
@@ -186,6 +199,7 @@
       <span class="footer-sep" aria-hidden="true">|</span>
       <a class="footer-link" href="https://github.com/MCNeko-Forum/font2mcrp" target="_blank" rel="noopener noreferrer" data-i18n="githubRepo">GitHub</a>
     </div>
+    <div class="footer-operated" data-i18n-html="footerOperated">由 <a href="https://meowco.cn" target="_blank" rel="nofollow noopener">MeowcoQAQ</a> 运营</div>
   </footer>
 
   <mdui-snackbar id="app-snackbar" placement="bottom"></mdui-snackbar>
