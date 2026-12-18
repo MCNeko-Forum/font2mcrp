@@ -2,6 +2,8 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | **粵語** | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
+**線上使用**：<https://www.mcneko.com/tools/fontpack>
+
 一個純前端嘅《Minecraft》字體資源包生成工具：喺瀏覽器上傳字體檔案，填好參數，一鍵匯出 Java 版或者基岩版可以直接用嘅字體資源包（`.zip` / `.mcpack`），唔使裝任何程式，亦都唔會將字體上傳去伺服器。
 
 ## 功能
@@ -54,7 +56,6 @@ D:/mkcert/localhost-key.pem
 ## 相關連結
 
 - 參考專案：FontCraft（作者 devbobcorn）<https://codepen.io/devbobcorn/full/YzZMZvV>
-- 線上使用：<https://www.mcneko.com/tools/fontpack>
 
 ## 授權條款
 

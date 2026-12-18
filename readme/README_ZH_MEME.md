@@ -2,6 +2,8 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | **梗体中文** | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
+**在线使用**：<https://www.mcneko.com/tools/fontpack>
+
 一个纯前端的《我的世界》字体资源包生成工具：在浏览器里把字体文件拖进来，参数填一填，一键导出 Java 版或者基岩版能直接用的字体资源包（`.zip` / `.mcpack`），啥都不用装，字体也不会传到服务器上去。
 
 ## 功能特性
@@ -54,7 +56,6 @@ D:/mkcert/localhost-key.pem
 ## 相关链接
 
 - 参考项目：FontCraft（作者 devbobcorn）<https://codepen.io/devbobcorn/full/YzZMZvV>
-- 在线使用：<https://www.mcneko.com/tools/fontpack>
 
 ## 许可证
 

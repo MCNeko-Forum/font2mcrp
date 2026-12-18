@@ -2,6 +2,8 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | **日本語** | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
+**オンラインデモ**：<https://www.mcneko.com/tools/fontpack>
+
 純フロントエンドの Minecraft フォントリソースパック作成ツール：ブラウザでフォントファイルをアップロードし、パラメータを入力するだけで、Java 版または統合版でそのまま使えるフォントリソースパック（`.zip` / `.mcpack`）をワンクリックでエクスポートできます。インストールは不要で、フォントがサーバーにアップロードされることもありません。
 
 ## 機能
@@ -54,7 +56,6 @@ D:/mkcert/localhost-key.pem
 ## 関連リンク
 
 - 参考プロジェクト：FontCraft（作者 devbobcorn）<https://codepen.io/devbobcorn/full/YzZMZvV>
-- オンライン版：<https://www.mcneko.com/tools/fontpack>
 
 ## ライセンス
 

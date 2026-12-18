@@ -2,6 +2,8 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | **Русский** | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
+**Онлайн-демо**: <https://www.mcneko.com/tools/fontpack>
+
 Чисто фронтенд-генератор ресурс-паков шрифтов Minecraft: загрузите файл шрифта в браузере, заполните параметры и одним нажатием экспортируйте ресурс-пак шрифтов (`.zip` / `.mcpack`), готовый к использованию в Java Edition или Bedrock Edition. Ничего устанавливать не нужно, и ваши шрифты не загружаются на сервер.
 
 ## Возможности
@@ -54,7 +56,6 @@ D:/mkcert/localhost-key.pem
 ## Ссылки
 
 - Референс-проект: FontCraft (автор devbobcorn) <https://codepen.io/devbobcorn/full/YzZMZvV>
-- Онлайн: <https://www.mcneko.com/tools/fontpack>
 
 ## Лицензия
 

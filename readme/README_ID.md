@@ -2,6 +2,8 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | **Bahasa Indonesia** | [Deutsch](README_DE.md)
 
+**Demo online**: <https://www.mcneko.com/tools/fontpack>
+
 Generator resource pack font Minecraft murni frontend: unggah berkas font di browser, isi parameternya, lalu ekspor resource pack font (`.zip` / `.mcpack`) yang siap dipakai di Java Edition atau Bedrock Edition dengan sekali klik. Tidak perlu memasang apa pun, dan font Anda tidak pernah diunggah ke server.
 
 ## Fitur
@@ -54,7 +56,6 @@ Buka `https://localhost:9665/` di browser (pada kunjungan pertama perlu memperca
 ## Tautan terkait
 
 - Proyek referensi: FontCraft (karya devbobcorn) <https://codepen.io/devbobcorn/full/YzZMZvV>
-- Penggunaan online: <https://www.mcneko.com/tools/fontpack>
 
 ## Lisensi
 
