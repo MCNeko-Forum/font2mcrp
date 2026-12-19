@@ -17,3 +17,25 @@ test.woff2
 .DS_Store
 Thumbs.db
 *.log
+*.bak
+*.orig
+
+# 测试相关文件（禁止提交）
+/tests/
+/test/
+/__tests__/
+*.test.*
+*.spec.*
+playwright.config.*
+cypress.config.*
+test-results/
+playwright-report/
+coverage/
+
+# 开发文档与临时产物（线上用不到）
+/AGENTS.md
+.trae/
+.screenshots/
+*.7z
+*.zip
+*.rar
