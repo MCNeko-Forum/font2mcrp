@@ -10,6 +10,7 @@
 //   upload/    上传处理
 
 import './app/mode-tabs.js';
+import './i18n/meme-credit.js';
 import './app/layout-watch.js';
 import './app/classic-version.js';
 import './app/desc-defaults.js';
