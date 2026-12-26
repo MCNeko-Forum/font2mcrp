@@ -149,8 +149,10 @@ mdui-tab-panel { width: 100%; min-width: 0; }
   --shape-corner: var(--mdui-shape-corner-large);
 }
 
-/* 共享上传卡：位于 tab 之上，切换模式不丢已上传字体 */
+/* 共享上传卡：位于 tab 之上，切换模式不丢已上传字体；mdui-card 默认按内容收缩，需显式撑满列宽 */
 .upload-card {
+  display: block;
+  width: 100%;
   padding: 18px;
   margin-bottom: 16px;
   --shape-corner: var(--mdui-shape-corner-large);
