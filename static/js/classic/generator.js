@@ -2,10 +2,10 @@
 
 import { t, onLanguageChange } from '../i18n/i18n.js';
 import { notify } from '../core/dom.js';
-import { setupUpload } from '../upload/upload.js';
+import { onFontFile } from '../upload/font-upload.js';
 import { buildMcmeta, buildManifest, packZip, withExt } from '../pack/pack.js';
 import { createIconPicker } from '../ui/pack-icon.js';
-import { isFontFile, fontExtOf } from '../fontcraft/convert.js';
+import { fontExtOf } from '../fontcraft/convert.js';
 
 const { confirm } = mdui; // 全局脚本提供
 
@@ -19,10 +19,8 @@ let iconPicker = null; // 包图标预览（自定义上传优先，否则实时
 function $(id) { return document.getElementById(id); }
 
 export function initClassic() {
-  setupUpload($('classic-upload'), file => {
-    if (!isFontFile(file.name)) { notify(t('invalidFont')); return; }
-    loadFont(file);
-  });
+  // 共用上传区的文件通知（两个模式都会收到）
+  onFontFile(file => loadFont(file));
 
   // mdui-select 的 selected 属性不会初始化 value，需要显式赋值
   $('platform').value = 'je';
@@ -74,8 +72,6 @@ function reset() {
   delete canvas.dataset.fontFamily;
   fontName = '';
   sourceFile = null;
-  const p = $('classic-upload').querySelector('p');
-  p.textContent = t('dragTip1');
   drawPreview(0);
   if (iconPicker) iconPicker.refresh();
 }
@@ -115,7 +111,6 @@ async function loadFont(file) {
   await face.load();
   document.fonts.add(face);
   sourceFile = file;
-  $('classic-upload').querySelector('p').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
   const canvas = $('preview_canvas');
   canvas.dataset.fontFamily = family;
   drawPreview();

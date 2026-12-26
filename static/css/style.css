@@ -149,6 +149,13 @@ mdui-tab-panel { width: 100%; min-width: 0; }
   --shape-corner: var(--mdui-shape-corner-large);
 }
 
+/* 共享上传卡：位于 tab 之上，切换模式不丢已上传字体 */
+.upload-card {
+  padding: 18px;
+  margin-bottom: 16px;
+  --shape-corner: var(--mdui-shape-corner-large);
+}
+
 /* 上传区：虚线框，拖放高亮态由脚本加 .dragover */
 .upload-area {
   display: flex;
@@ -286,7 +293,19 @@ mdui-card.pack-icon-preview { width: 72px; height: 72px; flex: 0 0 auto; --shape
 
   .mode-panel { padding: 12px; }
 
+  .upload-card { padding: 12px; margin-bottom: 12px; }
+
   .export-card { padding: 12px; }
 
   .site-footer { padding: 14px 12px; font-size: 12px; }
+}
+
+/* MDUI tooltip 默认只按 placement 定位，可能超出视口；限制尺寸并允许长文本换行 */
+mdui-tooltip::part(popup) {
+  max-width: min(20rem, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }

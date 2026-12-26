@@ -2,7 +2,7 @@
 
 import { t, onLanguageChange } from '../i18n/i18n.js';
 import { notify, readAsDataURL } from '../core/dom.js';
-import { setupUpload } from '../upload/upload.js';
+import { onFontFile } from '../upload/font-upload.js';
 import { buildMcmeta, packZip, withExt, VERSIONS, versionSupportsOtf } from '../pack/pack.js';
 import { createIconPicker } from '../ui/pack-icon.js';
 import { convertFont, isFontFile, fontExtOf } from './convert.js';
@@ -19,7 +19,6 @@ const state = {
 let iconPicker = null;
 
 export function initFontcraft() {
-  const uploadArea = document.getElementById('modern-upload');
   const versionSelect = document.getElementById('mcVersion');
   const genBtn = document.getElementById('modernGenerate');
   const cancelBtn = document.getElementById('modernCancel');
@@ -45,12 +44,10 @@ export function initFontcraft() {
   packNameField.addEventListener('input', () => iconPicker.refresh(200));
   onLanguageChange(() => iconPicker.refresh());
 
-  setupUpload(uploadArea, file => {
-    if (!isFontFile(file.name)) { notify(t('invalidFont')); return; }
+  // 共用上传区的文件通知（两个模式都会收到）
+  onFontFile(file => {
     state.fontFile = file;
     state.fontName = file.name.replace(/\.[a-z0-9]+$/i, '');
-    // 上传成功反馈：把上传区文字换成文件名
-    uploadArea.querySelector('p').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
     iconPicker.refresh();
   });
 

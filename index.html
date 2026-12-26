@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap">
   <script src="https://cdn.jsdmirror.com/npm/mdui@2/mdui.global.js"></script>
   <script>mdui.setColorScheme('#ff9800');</script>
+  <script src="./static/js/tooltip-clamp.js"></script>
   <link rel="stylesheet" href="./static/css/fonts.css">
   <link rel="stylesheet" href="./static/css/style.css">
   <script src="/static/js/clarity.js"></script>
@@ -68,17 +69,20 @@
 
     <div class="workspace">
       <div class="preview-column">
+        <!-- 字体上传区：两个模式（Java版 1.13+ / Java版 1.13- 与基岩版）共用，切 tab 不丢已上传字体 -->
+        <mdui-card variant="outlined" class="card upload-card">
+          <div class="upload-area" id="font-upload">
+            <span class="material-symbols-outlined">upload_file</span>
+            <p data-i18n="dragTip1">把字体文件拖放到这里!</p>
+            <p class="dim" data-i18n="dragTipOr">（或点击上传）</p>
+          </div>
+        </mdui-card>
         <mdui-tabs id="mode-tabs" value="modern" variant="secondary" full-width>
           <mdui-tab value="modern" data-i18n="tabModern">Java版 1.13+</mdui-tab>
           <mdui-tab value="classic" data-i18n="tabClassic">Java版 1.13- / 基岩版</mdui-tab>
           <mdui-tab-panel slot="panel" value="modern">
             <mdui-card variant="outlined" class="card mode-panel" id="panel-modern">
-              <!-- FontCraft（1.13+ ttf 提供器）面板：功能后续实现，先放占位 -->
-              <div class="upload-area" id="modern-upload">
-                <span class="material-symbols-outlined">upload_file</span>
-                <p data-i18n="dragTip1">把字体文件拖放到这里!</p>
-                <p class="dim" data-i18n="dragTipOr">（或点击上传）</p>
-              </div>
+              <!-- FontCraft（1.13+ ttf 提供器）面板 -->
               <div class="params">
                 <!-- 字段顺序：游戏版本最先；包名在描述之前 -->
                 <div class="row">
@@ -116,11 +120,6 @@
           <mdui-tab-panel slot="panel" value="classic">
             <mdui-card variant="outlined" class="card mode-panel" id="panel-classic">
               <!-- Classic（1.13- 位图 / 基岩版）面板 -->
-              <div class="upload-area" id="classic-upload">
-                <span class="material-symbols-outlined">upload_file</span>
-                <p data-i18n="dragTip1">把字体文件拖放到这里!</p>
-                <p class="dim" data-i18n="dragTipOr">（或点击上传）</p>
-              </div>
               <div class="stage"><canvas id="preview_canvas" width="1024" height="1024"></canvas></div>
               <p class="dim preview-info" id="preview_info"></p>
               <div class="params">
