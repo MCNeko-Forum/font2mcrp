@@ -10,7 +10,7 @@ A pure frontend Minecraft font resource pack generator: upload a font file in yo
 
 - **Two modes** — Switch between "Java Edition 1.13+" (ttf provider) and "Java Edition 1.13- / Bedrock Edition" (bitmap font) with the tabs at the top — all in a single page.
 - **Multiple font formats** — Supports ttf, otf, woff, and woff2; woff/woff2 are automatically converted to ttf, and otf fonts for Java 1.20.5+ are also automatically converted to ttf.
-- **Full version coverage** — Game versions from 1.13 to 26.3 are available, writing the corresponding `pack.mcmeta` (1.21.9+ uses the new `min_format`/`max_format` format, older versions use `pack_format` + `supported_formats`), so no "broken / incompatible" warnings appear.
+- **Full version coverage** — Game versions from 1.13 to 26.4 are available, writing the corresponding `pack.mcmeta` (1.21.9+ uses the new `min_format`/`max_format` format, older versions use `pack_format` + `supported_formats`), so no "broken / incompatible" warnings appear.
 - **Automatic pack icon** — If no icon is uploaded, an icon is drawn with the uploaded font as black text on a white background following "pack name → font name" (first line: name, second line: "Font Pack"), and refreshes in real time as parameters change. You can also click or drag and drop any image to customize it (automatically converted to PNG).
 - **Custom pack name and description** — Customize the download file name (also used as the in-game pack name for Bedrock Edition) and the resource pack description.
 - **Bitmap mode export** — Draws 256 pages of characters: Java Edition before 1.13 generates `unicode_page_*.png` + `glyph_sizes.bin`, while Bedrock Edition generates `glyph_XX.png` + `manifest.json` (`.mcpack`).

@@ -10,7 +10,7 @@
 
 - **兩種模式** — 頂部標籤頁切換「Java 版 1.13+」（ttf 提供器）同「Java 版 1.13- / 基岩版」（點陣字體），喺同一頁面搞掂。
 - **多格式字體** — 支援 ttf、otf、woff、woff2；woff/woff2 自動轉做 ttf，Java 1.20.5+ 嘅 otf 都會自動轉做 ttf。
-- **全版本覆蓋** — 遊戲版本可以揀 1.13 ～ 26.3，自動寫入對應版本嘅 `pack.mcmeta`（1.21.9+ 用新格式 `min_format`/`max_format`，舊版本用 `pack_format` + `supported_formats`），唔會彈「損壞 / 唔相容」提示。
+- **全版本覆蓋** — 遊戲版本可以揀 1.13 ～ 26.4，自動寫入對應版本嘅 `pack.mcmeta`（1.21.9+ 用新格式 `min_format`/`max_format`，舊版本用 `pack_format` + `supported_formats`），唔會彈「損壞 / 唔相容」提示。
 - **自動包圖示** — 冇上傳圖示就按「包名 → 字體名」用上傳嘅字體畫白底黑字圖示（第一行名稱，第二行「字體包」），參數一改即刻更新；亦都可以撳一下或者拖張圖入嚟自訂（自動轉 PNG）。
 - **包名同描述自訂** — 可以自訂下載檔名（基岩版同時當遊戲內包名）同資源包描述。
 - **點陣模式匯出** — 逐頁畫 256 頁字元：Java 版 1.13 前生成 `unicode_page_*.png` + `glyph_sizes.bin`，基岩版生成 `glyph_XX.png` + `manifest.json`（`.mcpack`）。

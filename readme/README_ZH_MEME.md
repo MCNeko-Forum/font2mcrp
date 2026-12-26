@@ -10,7 +10,7 @@
 
 - **两种模式** — 顶部 tab 切「Java版 1.13+」（ttf 提供器）和「Java版 1.13- / 基岩版」（位图字体），一个页面全搞定。
 - **啥格式字体都吃** — ttf、otf、woff、woff2 都支持；woff/woff2 自动转 ttf，Java 1.20.5+ 的 otf 也会自动转成 ttf。
-- **版本全覆盖** — 游戏版本从 1.13 到 26.3 随便选，自动写对应版本的 `pack.mcmeta`（1.21.9+ 用新格式 `min_format`/`max_format`，老版本用 `pack_format` + `supported_formats`），绝不会弹「损坏 / 不兼容」的提示。
+- **版本全覆盖** — 游戏版本从 1.13 到 26.4 随便选，自动写对应版本的 `pack.mcmeta`（1.21.9+ 用新格式 `min_format`/`max_format`，老版本用 `pack_format` + `supported_formats`），绝不会弹「损坏 / 不兼容」的提示。
 - **自动整包图标** — 没传图标就按「包名 → 字体名」用上传的字体画个白底黑字图标（第一行名称，第二行「字体包」），参数一改立马刷新；也可以点一下或者拖张图进来自定义（自动转 PNG）。
 - **包名和描述随便改** — 下载文件名（基岩版同时当游戏内包名）和资源包描述都能自定义。
 - **位图模式导出** — 逐页画 256 页字符：Java 版 1.13 前生成 `unicode_page_*.png` + `glyph_sizes.bin`，基岩版生成 `glyph_XX.png` + `manifest.json`（`.mcpack`）。

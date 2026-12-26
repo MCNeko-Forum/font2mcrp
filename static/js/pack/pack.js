@@ -3,6 +3,7 @@
 import { t } from '../i18n/i18n.js';
 
 export const VERSIONS = [
+  { label: '26.4 ~ 26.4.1', format: 104, split: [104, 0] },
   { label: '26.3', format: 97, split: [97, 1] },
   { label: '26.2', format: 88 },
   { label: '26.1 ~ 26.1.2', format: 84 },
